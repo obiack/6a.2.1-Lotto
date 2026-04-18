@@ -66,13 +66,18 @@ public class Lotto {
     }
     @Override
     public String toString() {
-        String ret = "";
-        for (Integer zahl : lottozahlen) {
-            ret += zahl;
-            ret += "; ";
+        String ret = "Die Lottozahlen sind: \n";
+        List<Integer> helperList = new ArrayList<>(this.lottozahlen);
+        Collections.sort(helperList);
+        Iterator<Integer> it = helperList.iterator();
+
+        while(it.hasNext()) {
+            ret += it.next();
+            if (it.hasNext()) {
+                ret += ", ";
+            }
         }
-        ret += "\n";
-        ret += "Zusatz: " + zusatzzahl;
+        ret += "\nZusatzzahl: " + this.zusatzzahl;
         return ret;
     }
 }
