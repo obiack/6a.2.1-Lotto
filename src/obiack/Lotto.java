@@ -36,6 +36,16 @@ public class Lotto {
 
         return intersection.size();
     }
+    public boolean checkZusatz(Set<Integer> tip) {
+        return tip.contains(this.zusatzzahl);
+    }
+    public int getZusatzzahl() {
+        return this.zusatzzahl;
+    }
+    public void ziehung() {
+        setLottozahlen();
+        setZusatzzahl();
+    }
     @Override
     public String toString() {
         String ret = "";
