@@ -30,6 +30,12 @@ public class Lotto {
         } while (this.lottozahlen.contains(random));
         this.zusatzzahl = random;
     }
+    public int check(Set<Integer> tip) {
+        Set<Integer> intersection = new HashSet<>(lottozahlen);
+        intersection.retainAll(tip);
+
+        return intersection.size();
+    }
     @Override
     public String toString() {
         String ret = "";
