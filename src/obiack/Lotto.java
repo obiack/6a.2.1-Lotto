@@ -1,6 +1,9 @@
 package obiack;
 
 import java.util.Iterator;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Set;
 import java.util.HashSet;
 
@@ -15,7 +18,6 @@ public class Lotto {
     private void setLottozahlen() {
         lottozahlen = new HashSet<>();
         int random;
-
         while (lottozahlen.size() < 6) {
             random =  (int) ((Math.random() * 45)+1);
             if (!lottozahlen.contains(random)) {
@@ -33,11 +35,11 @@ public class Lotto {
     public int check(Set<Integer> tip) {
         Set<Integer> intersection = new HashSet<>(lottozahlen);
         intersection.retainAll(tip);
-
         return intersection.size();
     }
     public boolean checkZusatz(Set<Integer> tip) {
         return tip.contains(this.zusatzzahl);
+
     }
     public int getZusatzzahl() {
         return this.zusatzzahl;
@@ -45,6 +47,22 @@ public class Lotto {
     public void ziehung() {
         setLottozahlen();
         setZusatzzahl();
+    }
+    public int[] toArray() {
+        List<Integer> helperList = new ArrayList<>(this.lottozahlen);
+        int[] sortedArray = new int[helperList.size()];
+
+        Collections.sort(helperList);
+
+        Iterator<Integer> it = helperList.iterator();
+
+        int i = 0;
+
+        while(it.hasNext()) {
+            sortedArray[i] = it.next();
+            i++;
+        }
+        return sortedArray;
     }
     @Override
     public String toString() {
